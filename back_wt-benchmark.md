@@ -23,11 +23,13 @@ cn=user10000,dc=example,dc=com
 
 ### ADD
 
-![back_bdb-add](benchmark/back_bdb-add.png)
+![add](back_wt-benchmark/add.png)
 
 ### SEARCH
+![search](back_wt-benchmark/search.png)
 
 ### BIND
+![bind](back_wt-benchmark/bind.png)
 
 ## Enviroment
 
