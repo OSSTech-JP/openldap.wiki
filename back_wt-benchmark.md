@@ -86,6 +86,8 @@ cn=user10000,dc=example,dc=com
 
 * back-bdb slapd.conf
 ~~~
+threads 64
+
 database bdb
 cachesize 100000
 idlcachesize 300000
@@ -102,6 +104,8 @@ index cn          pres,eq
 
 * back-wt slapd.conf
 ~~~
+threads 64
+
 database wt
 wtconfig create,cache_size=1000M
 index objectClass pres,eq
