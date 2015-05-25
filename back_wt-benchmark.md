@@ -2,25 +2,25 @@
 
 ## Scenarios
 
-* LDAP ADD Benchmarking
+### LDAP ADD Benchmarking
 
-Add 10000 entry with some concurrency levels.
+Add 10000 entries with some concurrency levels.
 
-* LDAP SEARCH Benchmarking
+### LDAP SEARCH Benchmarking
 
 Search 100000 times with random filters.
 
-example:
+filter range:
 
 "(cn=user1)"
 ...
 "(cn=user10000)"
 
-* LDAP BIND Benchmarking
+### LDAP BIND Benchmarking
 
 Bind 100000 times with random dn.
 
-example:
+dn range:
 
 cn=user1,dc=example,dc=com
 ...
@@ -81,6 +81,10 @@ cn=user10000,dc=example,dc=com
 * OpenLDAP 2.4.40 with back-wt patch
 * BerkeleyDB 5.3.28
 * WiredTiger 2.5
+
+### Benchmarking tool
+
+* [lb](https://github.com/hamano/lb)
 
 ### Configration
 
