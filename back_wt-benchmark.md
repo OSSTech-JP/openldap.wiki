@@ -1,6 +1,6 @@
 # Benchmarking OpenLDAP WiredTiger backend
 
-## Senarios
+## Scenarios
 
 * LDAP ADD Benchmarking
 
