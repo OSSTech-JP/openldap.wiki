@@ -2,18 +2,25 @@
 
 ## Senarios
 
-* ADD Benchmarking
+* LDAP ADD Benchmarking
 
 Add 10000 entry with some concurrency levels.
 
-* SEARCH Benchmarking
+* LDAP SEARCH Benchmarking
 
 Search 100000 times with random filters.
-"(cn=user1)" ... "(cn=user10000)"
 
-* BIND Benchmarking
+example:
+
+"(cn=user1)"
+...
+"(cn=user10000)"
+
+* LDAP BIND Benchmarking
 
 Bind 100000 times with random dn.
+
+example:
 
 cn=user1,dc=example,dc=com
 ...
@@ -21,7 +28,7 @@ cn=user10000,dc=example,dc=com
 
 ## Results
 
-### ADD Throughput
+### LDAP ADD Throughput
 
 ![add](back_wt-benchmark/add.png)
 
@@ -35,7 +42,7 @@ cn=user10000,dc=example,dc=com
 | 32          | 74.41 | 12630.06 |
 | 64          | 80.33 | 10741.02 |
 
-### SEARCH Throughput
+### LDAP SEARCH Throughput
 ![search](back_wt-benchmark/search.png)
 
 | Concurrency | back-bdb |  back-wt |
@@ -48,7 +55,7 @@ cn=user10000,dc=example,dc=com
 | 32          | 10552.11 | 9456.37 |
 | 64          | 11381.98 | 11414.41 |
 
-### BIND Throughput
+### LDAP BIND Throughput
 ![bind](back_wt-benchmark/bind.png)
 
 | Concurrency | back-bdb |  back-wt |
