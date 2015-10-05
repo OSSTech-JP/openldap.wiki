@@ -32,41 +32,52 @@ cn=user10000,dc=example,dc=com
 
 ![add](back_wt-benchmark/add.png)
 
-| Concurrency | back-bdb |  back-wt |
-| ----------- | --------:| --------:|
-| 1           | 77.48 | 1653.65 |
-| 2           | 77.54 | 3315.00 |
-| 4           | 76.75 | 6582.71 |
-| 8           | 72.06 | 10248.39 |
-| 16          | 75.56 | 11833.70 |
-| 32          | 74.41 | 12630.06 |
-| 64          | 80.33 | 10741.02 |
+| Concurrency |  back-wt | back-bdb | back-bdb |
+| ----------- | --------:| --------:| --------:|
+| 1           | 0        | 0        | 0        |
+| 2           | 0        | 0        | 0        |
+| 4           | 0        | 0        | 0        |
+| 8           | 0        | 0        | 0        |
+| 16          | 0        | 0        | 0        |
+| 32          | 0        | 0        | 0        |
+| 64          | 0        | 0        | 0        |
+| 128         | 0        | 0        | 0        |
+| 256         | 0        | 0        | 0        |
+| 512         | 0        | 0        | 0        |
+
 
 ### LDAP SEARCH Throughput
 ![search](back_wt-benchmark/search.png)
 
-| Concurrency | back-bdb |  back-wt |
-| ----------- | --------:| --------:|
-| 1           | 2766.32 | 2006.42 |
-| 2           | 5418.93 | 4223.38 |
-| 4           | 8303.61 | 7746.50 |
-| 8           | 9247.05 | 9351.27 |
-| 16          | 11582.60 | 10501.93 |
-| 32          | 10552.11 | 9456.37 |
-| 64          | 11381.98 | 11414.41 |
+| Concurrency |  back-wt | back-bdb | back-bdb |
+| ----------- | --------:| --------:| --------:|
+| 1           | 0        | 0        | 0        |
+| 2           | 0        | 0        | 0        |
+| 4           | 0        | 0        | 0        |
+| 8           | 0        | 0        | 0        |
+| 16          | 0        | 0        | 0        |
+| 32          | 0        | 0        | 0        |
+| 64          | 0        | 0        | 0        |
+| 128         | 0        | 0        | 0        |
+| 256         | 0        | 0        | 0        |
+| 512         | 0        | 0        | 0        |
+
 
 ### LDAP BIND Throughput
 ![bind](back_wt-benchmark/bind.png)
 
-| Concurrency | back-bdb |  back-wt |
-| ----------- | --------:| --------:|
-| 1           | 3547.97 | 3176.62 |
-| 2           | 7800.54 | 7256.41 |
-| 4           | 9666.20 | 9319.00 |
-| 8           | 8759.90 | 9800.08 |
-| 16          | 7736.12 | 8832.02 |
-| 32          | 8818.28 | 8159.96 |
-| 64          | 7891.34 | 8941.11 |
+| Concurrency |  back-wt | back-bdb | back-bdb |
+| ----------- | --------:| --------:| --------:|
+| 1           | 0        | 0        | 0        |
+| 2           | 0        | 0        | 0        |
+| 4           | 0        | 0        | 0        |
+| 8           | 0        | 0        | 0        |
+| 16          | 0        | 0        | 0        |
+| 32          | 0        | 0        | 0        |
+| 64          | 0        | 0        | 0        |
+| 128         | 0        | 0        | 0        |
+| 256         | 0        | 0        | 0        |
+| 512         | 0        | 0        | 0        |
 
 ## Enviroment
 
@@ -88,10 +99,37 @@ cn=user10000,dc=example,dc=com
 
 ### Configration
 
-* back-bdb slapd.conf
-~~~
-threads 64
+* common settings in slapd.conf
 
+~~~
+loglevel 0
+threads 512
+sockbuf_max_incoming    4194303
+
+index   objectClass pres,eq
+index   cn          pres,eq
+~~~
+
+* setting for back-wt
+~~~
+
+database wt
+wtconfig session_max=522
+wtconfig cache_size=1000M
+wtconfig log=(enabled)
+wtconfig transaction_sync=(enabled=true)
+~~~
+
+modify following setting for nosync benchmarking
+
+~~~
+-wtconfig transaction_sync=(enabled=true)
++wtconfig transaction_sync=(enabled=false)
+~~~
+
+* settings for back-bdb
+
+~~~
 database bdb
 cachesize 100000
 idlcachesize 300000
@@ -102,16 +140,23 @@ dbconfig set_lk_max_objects 5000
 dbconfig set_lk_max_locks 5000
 dbconfig set_lk_max_lockers 5000
 
-index objectClass pres,eq
-index cn          pres,eq
 ~~~
 
-* back-wt slapd.conf
-~~~
-threads 64
+add following setting for nosync benchmarking
 
-database wt
-wtconfig create,cache_size=1000M
-index objectClass pres,eq
-index cn          pres,eq
 ~~~
+dbnosync
+~~~
+
+* settings for back-mdb
+
+~~~
+maxsize 1073741824
+~~~
+
+add following setting for nosync benchmarking
+
+~~~
+dbnosync
+~~~
+
