@@ -102,7 +102,7 @@ cn=user10000,dc=example,dc=com
 ### Hardware
 
 * Model: PowerEdge R710
-* CPU: Xeon X5650(12 cores)
+* CPU: Xeon X5650(6 cores x 2 sockets)
 * Memory: 50G
 * Disk: SAS 15,000 RPM
 
@@ -115,9 +115,9 @@ cn=user10000,dc=example,dc=com
 
 * [lb](https://github.com/hamano/lb)
 
-### Configration
+## Configration
 
-* common settings in slapd.conf
+### common settings in slapd.conf
 
 ~~~
 loglevel 0
@@ -128,7 +128,8 @@ index   objectClass pres,eq
 index   cn          pres,eq
 ~~~
 
-* setting for back-wt
+### setting for back-wt
+
 ~~~
 
 database wt
@@ -138,14 +139,19 @@ wtconfig log=(enabled)
 wtconfig transaction_sync=(enabled=true)
 ~~~
 
-modify following setting for nosync benchmarking
+* for ADD(sync) benchmarking
 
 ~~~
--wtconfig transaction_sync=(enabled=true)
-+wtconfig transaction_sync=(enabled=false)
+wtconfig transaction_sync=(enabled=true)
 ~~~
 
-* settings for back-bdb
+* for ADD(nosync) benchmarking
+
+~~~
+wtconfig transaction_sync=(enabled=false)
+~~~
+
+### settings for back-bdb
 
 ~~~
 database bdb
@@ -160,19 +166,19 @@ dbconfig set_lk_max_lockers 5000
 
 ~~~
 
-add following setting for nosync benchmarking
+* for ADD(nosync) benchmarking
 
 ~~~
 dbnosync
 ~~~
 
-* settings for back-mdb
+### settings for back-mdb
 
 ~~~
 maxsize 1073741824
 ~~~
 
-add following setting for nosync benchmarking
+* for ADD(nosync) benchmarking
 
 ~~~
 dbnosync
